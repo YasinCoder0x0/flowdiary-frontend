@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/auth.css">
+    <title>Create a New Account</title>
+</head>
+
+<body>
+
+    <main>
+        <div class="auth-form">
+            <form action="">
+                <div class="auth-container">
+                    <a href="" class="google">
+                        <img class="auth-icon" src="/assets/google.png" alt="Google icon">
+                        <span>Continue with Google</span>
+                    </a>
+                    <a href="" class="apple">
+                        <img class="auth-icon" src="/assets/apple.png" alt="Apple icon">
+                        <span>Continue with Apple</span>
+                    </a>
+                </div>
+
+                <div class="or-container">
+                    <span class="line"></span>
+                    <span class="or">or</span>
+                </div>
+
+                <div class="form-control">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" placeholder="Enter your email address" required>
+                </div>
+                <div class="form-control">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="Create a new password" required>
+                </div>
+                <div class="form-control">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" name="confirm-password" id="confirm-password"
+                        placeholder="Confirm your password" required>
+                </div>
+                <button class="btn" type="submit">Sign Up</button>
+            </form>
+            <div class="terms-container">
+                <p>Already have an account? <a href="/pages/auth/login.html">Log in</a></p>
+                <p>By signing up, you agree to our <a href="/pages/terms.html">Terms of Service</a> and <a
+                        href="/pages/privacy.html">Privacy Policy</a>.</p>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
