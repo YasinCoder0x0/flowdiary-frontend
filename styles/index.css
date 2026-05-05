@@ -4,6 +4,10 @@
   font-family: sans-serif;
 }
 
+body {
+  background: #f0f0f0;
+}
+
 .p1 {
   background-color: red;
   color: white;
@@ -179,16 +183,19 @@ header {
 /* Dashboard Styles */
 .users {
   display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 24px;
   flex-wrap: wrap;
   padding: 44px 50px;
 }
 
 .user-card {
+  min-width: 350px;
   background: #ffffff;
   border: 1px solid #ddd;
   border-radius: 16px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  /* box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04); */
   padding: 20px;
 }
 

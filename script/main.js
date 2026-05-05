@@ -100,60 +100,60 @@ const students = [
 ];
 
 const users = [
-    {
-        name: "Umar",
-        img: "https://randomuser.me/api/portraits/men/1.jpg",
-        email: "umar@example.com",
-    },
-    {
-        name: "Shamsu",
-        img: "https://randomuser.me/api/portraits/men/2.jpg",
-        email: "shamsu@example.com",
-    },
-    {
-        name: "Abubakar",
-        img: "https://randomuser.me/api/portraits/men/3.jpg",
-        email: "abubakar@example.com",
-    },
-    {
-        name: "Habib",
-        img: "https://randomuser.me/api/portraits/men/4.jpg",
-        email: "habib@example.com",
-    },
-    {
-        name: "Aliyu",
-        img: "https://randomuser.me/api/portraits/men/5.jpg",
-        email: "aliyu@example.com",
-    },
+  {
+    name: "Umar",
+    img: "https://randomuser.me/api/portraits/men/1.jpg",
+    email: "umar@example.com",
+  },
+  {
+    name: "Shamsu",
+    img: "https://randomuser.me/api/portraits/men/2.jpg",
+    email: "shamsu@example.com",
+  },
+  {
+    name: "Abubakar",
+    img: "https://randomuser.me/api/portraits/men/3.jpg",
+    email: "abubakar@example.com",
+  },
+  {
+    name: "Habib",
+    img: "https://randomuser.me/api/portraits/men/4.jpg",
+    email: "habib@example.com",
+  },
+  {
+    name: "Aliyu",
+    img: "https://randomuser.me/api/portraits/men/5.jpg",
+    email: "aliyu@example.com",
+  },
 ];
 
-try {
-    users.forEach(user => {
-        console.log(user);
-        const usersContainer = document.querySelector(".users");
+// try {
+//   users.forEach((user) => {
+//     console.log(user);
+//     const usersContainer = document.querySelector(".users");
 
-        const userCard = document.createElement("div");
-        userCard.classList.add("user-card");
+//     const userCard = document.createElement("div");
+//     userCard.classList.add("user-card");
 
-        const userImg = document.createElement("img");
-        userImg.classList.add("user-img");
-        userImg.src = user.img;
-        userImg.alt = `${user.name}'s profile picture`;
-        userCard.appendChild(userImg);
+//     const userImg = document.createElement("img");
+//     userImg.classList.add("user-img");
+//     userImg.src = user.img;
+//     userImg.alt = `${user.name}'s profile picture`;
+//     userCard.appendChild(userImg);
 
-        const userName = document.createElement("h3");
-        userName.textContent = user.name;
-        userCard.appendChild(userName);
+//     const userName = document.createElement("h3");
+//     userName.textContent = user.name;
+//     userCard.appendChild(userName);
 
-        const userEmail = document.createElement("p");
-        userEmail.textContent = user.email;
-        userCard.appendChild(userEmail);
+//     const userEmail = document.createElement("p");
+//     userEmail.textContent = user.email;
+//     userCard.appendChild(userEmail);
 
-        usersContainer.appendChild(userCard);
-    })
-} catch (err) {
-    console.log("The error is:", err);
-}
+//     usersContainer.appendChild(userCard);
+//   });
+// } catch (err) {
+//   console.log("The error is:", err);
+// }
 
 console.log("This will run even if there's an error above.");
 
@@ -172,14 +172,42 @@ console.log("This will run even if there's an error above.");
 // console.log(`My name is ${name}`);
 // console.log(`My name is name`);
 
-fetch('https://dummyjson.com/users')
-.then(res => res.json())
-.then(data => {
-    const users = data.users;
-    users.forEach(user => {
-        console.log(user)
-    })
-});
+try {
+  fetch("https://dummyjson.com/users")
+    .then((res) => res.json())
+    .then((data) => {
+      const users = data.users;
+      users.forEach((user) => {
+        console.log(user);
+
+        const usersContainer = document.querySelector(".users");
+
+        const userCard = document.createElement("div");
+        userCard.classList.add("user-card");
+
+        const userImg = document.createElement("img");
+        userImg.classList.add("user-img");
+        userImg.src = user.image;
+        userImg.alt = `${user.firstName} ${user.lastName}'s profile picture`;
+        userCard.appendChild(userImg);
+
+        const userFullName = document.createElement("h3");
+        userFullName.textContent = `${user.firstName} ${user.lastName}`;
+        userCard.appendChild(userFullName);
+
+        // const userEmail = document.createElement("p");
+        // userEmail.textContent = user.email;
+        // userCard.appendChild(userEmail);
+
+        const userName = document.createElement("p");
+        userName.textContent = `@${user.username}`;
+        userCard.appendChild(userName);
+
+        usersContainer.appendChild(userCard);
+      });
+    });
+} catch (error) {
+  console.log("Error fetching users:", error);
+}
 
 // fetch('https://dummyjson.com/users').then(res => res.json()).then(console.log[0]);
-
